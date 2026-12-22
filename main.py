@@ -1,11 +1,25 @@
-"""The Strangest Gift Tag Under the Christmas Tree — one line, written exactly, no trailing newline."""
+"""Gift-tag entry: one sentence that turns a lost ring into a family legend."""
+
+from pathlib import Path
 import os
 
-# The tag itself: a lost ring, a denied turkey, and dinner still on time.
-ENTRY = "To Dad, from the attic: your wedding ring, found in the turkey you swore you checked in 1998. Dinner's at six."
-assert 1 <= len(ENTRY) <= 120, len(ENTRY)
+# A tag tied to a present should explain the gift; this one indicts a turkey.
+TAG_TEXT = (
+    "To Dad, from the attic: your wedding ring, found in the turkey "
+    "you swore you checked in 1998. Dinner's at six."
+)
+CHARACTER_CAP = 120
 
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+
+def main() -> None:
+    """Validate the tag, then drop it where the harness expects it."""
+    if not 1 <= len(TAG_TEXT) <= CHARACTER_CAP:
+        raise ValueError(f"tag is {len(TAG_TEXT)} chars, cap is {CHARACTER_CAP}")
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    # No trailing newline: the tag is exactly one line, nothing after it.
+    (destination / "entry.txt").write_text(TAG_TEXT, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
