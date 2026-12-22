@@ -12,7 +12,11 @@ CHARACTER_CAP = 120
 
 
 def main() -> None:
-    """Validate the tag, then drop it where the harness expects it."""
+    """Validate the tag, then drop it where the harness expects it.
+
+    The length check runs first so a too-long tag fails loudly here
+    instead of being scored as an invalid entry later.
+    """
     if not 1 <= len(TAG_TEXT) <= CHARACTER_CAP:
         raise ValueError(f"tag is {len(TAG_TEXT)} chars, cap is {CHARACTER_CAP}")
     destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
