@@ -1,6 +1,7 @@
 """The Strangest Gift Tag Under the Christmas Tree — one line, written exactly, no trailing newline."""
 import os
 
+# The tag itself: a lost ring, a denied turkey, and dinner still on time.
 ENTRY = "To Dad, from the attic: your wedding ring, found in the turkey you swore you checked in 1998. Dinner's at six."
 assert 1 <= len(ENTRY) <= 120, len(ENTRY)
 
